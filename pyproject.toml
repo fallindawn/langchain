@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-agent"
+version = "0.1.0"
+description = "基于LangChain的RAG知识库智能体"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "RAG Agent Team"}
+]
+keywords = ["langchain", "rag", "llm", "ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "langchain>=0.1.0",
+    "langchain-openai>=0.0.5",
+    "langchain-community>=0.0.10",
+    "langchainhub>=0.1.14",
+    "langchain-text-splitters>=0.0.1",
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "python-multipart>=0.0.6",
+    "chromadb>=0.4.22",
+    "sentence-transformers>=2.2.2",
+    "pypdf>=4.0.0",
+    "python-docx>=1.1.0",
+    "openpyxl>=3.1.2",
+    "beautifulsoup4>=4.12.0",
+    "pymupdf>=1.23.0",
+    "redis>=5.0.0",
+    "python-dotenv>=1.0.0",
+    "python-json-logger>=2.0.7",
+    "aiofiles>=23.2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "black>=24.1.0",
+    "ruff>=0.1.0",
+    "isort>=5.13.0",
+    "ipython>=8.20.0",
+    "jupyter>=1.0.0",
+]
+streamlit = [
+    "streamlit>=1.30.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/example/rag-agent"
+Documentation = "https://github.com/example/rag-agent#readme"
+Repository = "https://github.com/example/rag-agent"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310', 'py311', 'py312', 'py313']
+
+[tool.ruff]
+line-length = 100
+target-version = 'py310'
+select = ["E", "F", "W", "I", "N", "UP"]
+ignore = ["E501", "W503"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
